@@ -1,0 +1,28 @@
+Arquitetura Hexagonal (Ports & Adapters) — Resumo
+
+A Arquitetura Hexagonal, proposta por Alistair Cockburn, organiza aplicações em torno do núcleo de domínio, isolando-o de detalhes externos por meio de portas (ports) e adaptadores (adapters). As ports definem contratos que o domínio expõe ou consome; os adapters traduzem esses contratos para tecnologias específicas (HTTP, CLI, mensageria, bancos de dados etc.). Assim, a aplicação permanece orientada ao negócio, e não às ferramentas.
+
+Benefícios e recursos
+- Independência de tecnologia: frameworks, bancos e UIs tornam-se periféricos; podem ser trocados com baixo impacto no domínio.
+- Testabilidade elevada: o domínio é testado via ports (mocks/stubs), sem infraestrutura real; testes ficam rápidos e determinísticos.
+- Acoplamento reduzido e coesão alta: regras de negócio não “vazam” para camadas técnicas; dependências apontam para interfaces.
+- Evolução segura: adicionar um novo canal (ex.: fila, API pública) significa criar um novo adapter, sem modificar o núcleo.
+- Observabilidade e manutenção: fronteiras explícitas facilitam logs, métricas e troubleshooting por contexto (domínio vs. borda).
+
+Hexagonal vs. Clean Architecture
+As duas abordagens são centradas no domínio e buscam independência de detalhes. A Clean Architecture (Robert C. Martin) enfatiza círculos concêntricos (Entities, Use Cases, Interface Adapters, Frameworks) e a regra da dependência apontando para dentro. A Hexagonal formaliza a separação via ports/adapters e organiza as integrações por “lados” do hexágono (driving e driven). Em prática:
+- Terminologia: Hexagonal fala em ports/adapters; Clean destaca use cases e boundaries.
+- Visual/organização: Hexágono com lados representando interfaces; Clean com anéis/camadas.
+- Objetivo comum: proteger o domínio e adiar decisões de infraestrutura. Muitas equipes combinam elementos das duas.
+
+Quando (não) usar e o que considerar
+A Arquitetura Hexagonal pode ser aplicada em diversos projetos, mas o custo de abstrações precisa se justificar:
+- Complexidade do domínio: quanto mais regras e integrações, maior o ganho de isolamento e testabilidade.
+- Superfícies de integração: múltiplos canais (REST, mensageria, jobs) favorecem adapters bem definidos.
+- Equipe e maturidade: exige disciplina em contratos, inversão de dependência e testes por porta.
+- Performance/latência: camadas adicionais introduzem indireção mínima; avalie hot paths.
+- Escopo e prazo: para CRUDs simples e efêmeros, a sobrecarga pode ser desnecessária.
+- Evolução prevista: se há chance de trocar banco/transporte ou abrir novas interfaces, o investimento compensa.
+
+Conclusão
+A Arquitetura Hexagonal oferece um caminho pragmático para preservar o coração do negócio diante de mudanças tecnológicas. Ao explicitar fronteiras com ports & adapters, reduz acoplamento, acelera testes e facilita a evolução. Em cenários com domínio relevante e integrações múltiplas, tende a entregar excelente equilíbrio entre clareza, qualidade e velocidade.
